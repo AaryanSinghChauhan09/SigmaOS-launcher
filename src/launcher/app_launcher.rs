@@ -1,6 +1,6 @@
 // src/launcher/app_launcher.rs
 // AI-powered app launcher for SigmaOS
-// Superior to Omarchy's basic launchers
+// Superior to SigmaOS's basic launchers
 //
 // Features:
 // - Fuzzy search
