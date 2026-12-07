@@ -18,6 +18,9 @@ impl Service {
         }
     }
     pub fn start(&mut self) -> Result<()> {
+        if !self.config.enabled {
+            return Err(ComponentError::Config("component disabled".to_string()));
+        }
         if self.status == ServiceStatus::Running {
             return Err(ComponentError::Service("already running".to_string()));
         }

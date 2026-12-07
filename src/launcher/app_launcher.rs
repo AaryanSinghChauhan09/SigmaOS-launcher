@@ -33,7 +33,7 @@ fn starts_with_ignore_case(haystack: &str, needle: &str) -> bool {
     if haystack.is_ascii() && needle.is_ascii() {
         haystack
             .get(..needle.len())
-            .map_or(false, |prefix| prefix.eq_ignore_ascii_case(needle))
+            .is_some_and(|prefix| prefix.eq_ignore_ascii_case(needle))
     } else {
         haystack.to_lowercase().starts_with(&needle.to_lowercase())
     }
@@ -67,9 +67,9 @@ fn subsequence_score(haystack: &str, needle: &str) -> Option<i32> {
     let mut score = 500;
     for (index, ch) in haystack.chars().flat_map(char::to_lowercase).enumerate() {
         let word_start = index == 0 || !previous_is_alphanumeric;
-        if query.peek().map_or(false, |next| *next == ch) {
+        if query.peek().is_some_and(|next| *next == ch) {
             score += 10;
-            if previous_match.map_or(false, |prior| prior + 1 == index) {
+            if previous_match.is_some_and(|prior| prior + 1 == index) {
                 score += 25;
             } else if word_start {
                 score += 20;
@@ -306,7 +306,7 @@ impl AppLauncher {
         }
 
         // Sort by score (descending)
-        results.sort_by(|a, b| b.score.cmp(&a.score));
+        results.sort_by_key(|r| std::cmp::Reverse(r.score));
 
         results
     }
@@ -341,7 +341,7 @@ impl AppLauncher {
 
         // Get most frequently used apps
         let mut sorted_apps: Vec<&AppEntry> = self.apps.values().collect();
-        sorted_apps.sort_by(|a, b| b.use_count.cmp(&a.use_count));
+        sorted_apps.sort_by_key(|a| std::cmp::Reverse(a.use_count));
 
         for app in sorted_apps.iter().take(5) {
             suggested.push((*app).clone());
