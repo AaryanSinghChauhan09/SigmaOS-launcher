@@ -365,7 +365,7 @@ impl AppLauncher {
             self.recent_apps.truncate(self.max_recent);
         }
 
-        // In real implementation, would spawn process
+        spawn_detached(&app.exec_path).map_err(|_| LauncherError::LaunchFailed)?;
         Ok(())
     }
 
@@ -422,6 +422,22 @@ pub enum LauncherError {
     AppNotFound,
     LaunchFailed,
     InvalidCommand,
+}
+
+/// Spawn `exec_path` detached, following desktop-entry Exec semantics:
+/// whitespace-separated argv, `%`-field codes (%U, %f, %%...) dropped.
+fn spawn_detached(exec_path: &str) -> Result<(), std::io::Error> {
+    let mut parts = exec_path.split_whitespace().filter(|t| !t.starts_with('%'));
+    let program = parts
+        .next()
+        .ok_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidInput, "empty exec path"))?;
+    std::process::Command::new(program)
+        .args(parts)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .map(|_| ())
 }
 
 impl fmt::Display for LauncherError {
@@ -560,8 +576,8 @@ mod tests {
     fn test_recent_apps() {
         let mut launcher = AppLauncher::new();
 
-        let app1 = AppEntry::new("App 1", "/usr/bin/app1");
-        let app2 = AppEntry::new("App 2", "/usr/bin/app2");
+        let app1 = AppEntry::new("App 1", "/bin/true");
+        let app2 = AppEntry::new("App 2", "/bin/true");
 
         launcher.register_app(app1);
         launcher.register_app(app2);
