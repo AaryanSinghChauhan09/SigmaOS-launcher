@@ -18,17 +18,36 @@ pub trait Component {
     fn shutdown(&mut self) -> error::Result<()>;
     fn health_check(&self) -> error::Result<()>;
 }
-pub struct LauncherComponent { service: service::Service }
+pub struct LauncherComponent {
+    service: service::Service,
+}
 impl LauncherComponent {
-    pub fn new(config: Config) -> Self { Self { service: service::Service::new(config) } }
+    pub fn new(config: Config) -> Self {
+        Self {
+            service: service::Service::new(config),
+        }
+    }
 }
 impl Component for LauncherComponent {
-    fn name(&self) -> &str { "sigmaos-launcher" }
-    fn version(&self) -> &str { env!("CARGO_PKG_VERSION") }
-    fn initialize(&mut self) -> error::Result<()> { self.service.start() }
-    fn shutdown(&mut self) -> error::Result<()> { self.service.stop() }
+    fn name(&self) -> &str {
+        "sigmaos-launcher"
+    }
+    fn version(&self) -> &str {
+        env!("CARGO_PKG_VERSION")
+    }
+    fn initialize(&mut self) -> error::Result<()> {
+        self.service.start()
+    }
+    fn shutdown(&mut self) -> error::Result<()> {
+        self.service.stop()
+    }
     fn health_check(&self) -> error::Result<()> {
-        if self.service.is_running() { Ok(()) }
-        else { Err(error::ComponentError::Service("launcher not running".to_string())) }
+        if self.service.is_running() {
+            Ok(())
+        } else {
+            Err(error::ComponentError::Service(
+                "launcher not running".to_string(),
+            ))
+        }
     }
 }
