@@ -1,6 +1,6 @@
 ---
 name: sigmaos-launcher-maintenance
-description: Maintain SigmaOS-launcher (system): Maintain SigmaOS-launcher implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-launcher (system): Maintain SigmaOS-launcher implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-launcher Maintenance & Parity Skill
