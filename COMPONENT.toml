@@ -1,5 +1,6 @@
 [component]
 name = "SigmaOS-launcher"
+description = "Application launcher with fuzzy search and app catalog integration"
 version = "0.1.0"
 maturity = "alpha"
 tier = 5
