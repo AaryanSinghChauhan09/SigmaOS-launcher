@@ -5,6 +5,12 @@
 - **Implementation:** Rust crate — 8 source file(s), ~915 non-empty LOC
 - **Tests:** `tests/` present
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-quick-launcher`
+
+Generated scaffold stub; working implementation already exists in SigmaOS-quick-launcher. Repo archived (reversible via unarchive).
+
 ## CLI
 
 ```
